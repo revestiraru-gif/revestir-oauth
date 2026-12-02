@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demonstração da ficha técnica | Revestir Acabamentos</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f7f4f0;
+      color: #02152b;
+      font: 16px/1.6 system-ui, sans-serif;
+    }
+
+    main {
+      max-width: 760px;
+      margin: auto;
+      padding: 32px 20px;
+    }
+
+    header p {
+      color: #9f3a20;
+      font-weight: 700;
+    }
+
+    h1, h2 { line-height: 1.2; }
+
+    section {
+      margin-top: 24px;
+      padding: 24px;
+      background: white;
+      border: 1px solid #ddd5cc;
+      border-radius: 12px;
+    }
+
+    label { display: block; font-weight: 600; }
+
+    select, button {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      background: #9f3a20;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p>Revestir Acabamentos</p>
+      <h1>Ficha técnica de anúncios do Mercado Livre</h1>
+      <p>Ferramenta interna em Excel com um script Python para consultar e
+        atualizar atributos dos anúncios da Revestir pela API oficial.</p>
+    </header>
+
+    <section>
+      <h2>Como funciona</h2>
+      <ol>
+        <li>O operador autoriza o aplicativo com a conta vendedora e informa o código MLB do anúncio.</li>
+        <li>A planilha mostra os atributos da categoria, os valores atuais, os campos ocultos e as restrições de edição.</li>
+        <li>O operador preenche os valores com base na ficha do fabricante e confere a prévia.</li>
+        <li>O script envia os atributos selecionados após confirmação manual e registra o resultado na aba Histórico.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Experimente a prévia</h2>
+      <p>Simulação com dados fictícios. Esta página não acessa a API nem altera anúncios.</p>
+      <p><strong>Anúncio de exemplo:</strong> torneira de bancada.</p>
+      <p><strong>Atributo:</strong> diâmetro do furo de instalação.</p>
+      <p><strong>Valor atual:</strong> em branco.</p>
+
+      <form id="demo">
+        <label for="diametro">Novo valor no exemplo</label>
+        <select id="diametro">
+          <option value="35 mm">35 mm</option>
+          <option value="32 mm">32 mm</option>
+        </select>
+        <button type="submit">Conferir prévia</button>
+        <p id="resultado" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('demo');
+    const diametro = document.getElementById('diametro');
+    const resultado = document.getElementById('resultado');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      resultado.textContent =
+        'Prévia simulada: diâmetro do furo de instalação — em branco → ' +
+        diametro.value + '.';
+    });
+  </script>
+</body>
+</html>
